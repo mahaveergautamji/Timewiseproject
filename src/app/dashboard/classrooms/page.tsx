@@ -1,5 +1,6 @@
 
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
+import { ClassroomList } from '@/components/dashboard/classroom-list';
 
 export default function ClassroomsPage() {
   return (
@@ -7,9 +8,10 @@ export default function ClassroomsPage() {
       <Card>
         <CardHeader>
           <CardTitle className="font-headline">Classrooms</CardTitle>
+          <CardDescription>Manage your classrooms and their availability here.</CardDescription>
         </CardHeader>
         <CardContent>
-          <p>Manage your classrooms and their availability here.</p>
+          <ClassroomList />
         </CardContent>
       </Card>
     </div>

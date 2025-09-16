@@ -36,6 +36,42 @@
       "description": "Avatar for Ms. Sneha Reddy",
       "imageUrl": "https://picsum.photos/seed/sneha/100/100",
       "imageHint": "woman portrait"
+    },
+    {
+        "id": "classroom-1",
+        "description": "A modern classroom with desks and a whiteboard.",
+        "imageUrl": "https://picsum.photos/seed/classroom1/400/250",
+        "imageHint": "modern classroom"
+    },
+    {
+        "id": "classroom-2",
+        "description": "A lecture hall with tiered seating.",
+        "imageUrl": "https://picsum.photos/seed/classroom2/400/250",
+        "imageHint": "lecture hall"
+    },
+    {
+        "id": "classroom-3",
+        "description": "A computer lab with rows of computers.",
+        "imageUrl": "https://picsum.photos/seed/classroom3/400/250",
+        "imageHint": "computer lab"
+    },
+    {
+        "id": "classroom-4",
+        "description": "A bright classroom with large windows.",
+        "imageUrl": "https://picsum.photos/seed/classroom4/400/250",
+        "imageHint": "empty classroom"
+    },
+    {
+        "id": "classroom-5",
+        "description": "A science lab with equipment.",
+        "imageUrl": "https://picsum.photos/seed/classroom5/400/250",
+        "imageHint": "science lab"
+    },
+    {
+        "id": "classroom-6",
+        "description": "A small seminar room.",
+        "imageUrl": "https://picsum.photos/seed/classroom6/400/250",
+        "imageHint": "seminar room"
     }
   ]
 }
