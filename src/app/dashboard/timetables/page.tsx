@@ -1,5 +1,6 @@
 
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
+import { SampleTimetable } from '@/components/dashboard/sample-timetable';
 
 export default function TimetablesPage() {
   return (
@@ -7,9 +8,12 @@ export default function TimetablesPage() {
       <Card>
         <CardHeader>
           <CardTitle className="font-headline">Timetables</CardTitle>
+          <CardDescription>
+            Here is a sample timetable for the Computer Science department. You can generate more options on the dashboard.
+          </CardDescription>
         </CardHeader>
         <CardContent>
-          <p>Manage and view your timetables here.</p>
+          <SampleTimetable />
         </CardContent>
       </Card>
     </div>
