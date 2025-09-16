@@ -12,6 +12,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { LogOut, User } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 export function DashboardHeader() {
   const userAvatar = PlaceHolderImages.find((img) => img.id === 'user-avatar');
@@ -22,7 +23,8 @@ export function DashboardHeader() {
       <h1 className="font-headline text-xl font-semibold md:text-2xl">
         Dashboard
       </h1>
-      <div className="ml-auto flex items-center gap-4">
+      <div className="ml-auto flex items-center gap-2">
+        <ThemeToggle />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="relative h-9 w-9 rounded-full">
