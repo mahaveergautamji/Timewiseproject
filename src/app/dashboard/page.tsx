@@ -5,9 +5,10 @@ import { DashboardHeader } from '@/components/dashboard/header';
 import { TimetableGenerator } from '@/components/dashboard/timetable-generator';
 import { TimetableDisplay } from '@/components/dashboard/timetable-display';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Lightbulb } from 'lucide-react';
+import { Lightbulb, Cog, BrainCircuit, Landmark } from 'lucide-react';
 import type { TimetableGeneratorState } from './actions';
 import { useFormStatus } from 'react-dom';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 
 function LoadingIndicator() {
   const { pending } = useFormStatus();
@@ -22,6 +23,42 @@ function LoadingIndicator() {
     </div>
   )
 }
+
+function KeyFeatures() {
+    const features = [
+      {
+        icon: <Cog className="h-8 w-8 text-primary" />,
+        title: 'Google OR-Tools',
+        description: 'Powerful open-source software suite for optimization.',
+      },
+      {
+        icon: <BrainCircuit className="h-8 w-8 text-primary" />,
+        title: 'Kaggle Datasets',
+        description: 'Utilized for training and validating scheduling and resource allocation models.',
+      },
+      {
+        icon: <Landmark className="h-8 w-8 text-primary" />,
+        title: 'NEP 2020 Guidelines',
+        description: 'Adherence to National Education Policy for flexible curriculum structure.',
+      },
+    ];
+  
+    return (
+      <div className="grid gap-4 md:grid-cols-3">
+        {features.map((feature, index) => (
+          <Card key={index}>
+            <CardHeader className="flex flex-row items-center gap-4 space-y-0 pb-2">
+              {feature.icon}
+              <CardTitle className="text-lg font-headline">{feature.title}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground">{feature.description}</p>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    );
+  }
 
 export default function DashboardPage() {
   const [generationResult, setGenerationResult] = useState<TimetableGeneratorState | null>(null);
@@ -41,6 +78,8 @@ export default function DashboardPage() {
             to toggle the sidebar.
           </AlertDescription>
         </Alert>
+
+        <KeyFeatures />
         
         <TimetableGenerator onResult={setGenerationResult} />
         
