@@ -1,6 +1,7 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { useEffect } from 'react';
 import { generateTimetableAction, TimetableGeneratorState } from '@/app/dashboard/actions';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -35,7 +36,7 @@ function SubmitButton() {
 }
 
 export function TimetableGenerator({ onResult }: { onResult: (result: TimetableGeneratorState | null) => void }) {
-  const [state, formAction] = useFormState(generateTimetableAction, initialState);
+  const [state, formAction] = useActionState(generateTimetableAction, initialState);
   const { toast } = useToast();
 
   useEffect(() => {
