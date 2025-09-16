@@ -1,4 +1,8 @@
-import type { Metadata } from 'next';
+
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import {
   SidebarProvider,
   Sidebar,
@@ -16,17 +20,21 @@ import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/logo';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
-export const metadata: Metadata = {
-  title: 'Dashboard | TimeWise',
-  description: 'Manage your timetables efficiently.',
-};
-
 export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   const userAvatar = PlaceHolderImages.find((img) => img.id === 'user-avatar');
+  const pathname = usePathname();
+
+  const menuItems = [
+    { href: '/dashboard', label: 'Dashboard', icon: <LayoutGrid /> },
+    { href: '/dashboard/timetables', label: 'Timetables', icon: <CalendarDays /> },
+    { href: '/dashboard/faculty', label: 'Faculty', icon: <Users /> },
+    { href: '/dashboard/classrooms', label: 'Classrooms', icon: <School /> },
+    { href: '/dashboard/settings', label: 'Settings', icon: <Settings /> },
+  ];
 
   return (
     <SidebarProvider>
@@ -36,36 +44,18 @@ export default function DashboardLayout({
         </SidebarHeader>
         <SidebarContent>
           <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Dashboard" isActive>
-                <LayoutGrid />
-                <span>Dashboard</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Timetables">
-                <CalendarDays />
-                <span>Timetables</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Faculty">
-                <Users />
-                <span>Faculty</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Classrooms">
-                <School />
-                <span>Classrooms</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Settings">
-                <Settings />
-                <span>Settings</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
+            {menuItems.map((item) => (
+              <SidebarMenuItem key={item.href}>
+                <Link href={item.href} passHref>
+                  <SidebarMenuButton asChild tooltip={item.label} isActive={pathname === item.href}>
+                    <div>
+                      {item.icon}
+                      <span>{item.label}</span>
+                    </div>
+                  </SidebarMenuButton>
+                </Link>
+              </SidebarMenuItem>
+            ))}
           </SidebarMenu>
         </SidebarContent>
         <SidebarFooter>
