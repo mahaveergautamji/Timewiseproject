@@ -1,3 +1,4 @@
+
 {
   "placeholderImages": [
     {
@@ -5,6 +6,36 @@
       "description": "Avatar for the user profile",
       "imageUrl": "https://picsum.photos/seed/avatar1/40/40",
       "imageHint": "user avatar"
+    },
+    {
+      "id": "faculty-priya-sharma",
+      "description": "Avatar for Dr. Priya Sharma",
+      "imageUrl": "https://picsum.photos/seed/priya/100/100",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "faculty-arjun-gupta",
+      "description": "Avatar for Mr. Arjun Gupta",
+      "imageUrl": "https://picsum.photos/seed/arjun/100/100",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "faculty-anjali-mehta",
+      "description": "Avatar for Mrs. Anjali Mehta",
+      "imageUrl": "https://picsum.photos/seed/anjali/100/100",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "faculty-rohan-joshi",
+      "description": "Avatar for Dr. Rohan Joshi",
+      "imageUrl": "https://picsum.photos/seed/rohan/100/100",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "faculty-sneha-reddy",
+      "description": "Avatar for Ms. Sneha Reddy",
+      "imageUrl": "https://picsum.photos/seed/sneha/100/100",
+      "imageHint": "woman portrait"
     }
   ]
 }
